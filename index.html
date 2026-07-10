@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desmos Battle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>⚔️ Desmos Battle</h1>
+      <p class="tagline">Spawn on the plane. Snipe your rival with math.</p>
+    </header>
+
+    <div id="screen-menu" class="screen active">
+      <div class="menu-card">
+        <h2>How to Play</h2>
+        <ul>
+          <li>You and your opponent spawn at random coordinates.</li>
+          <li>Fire <code>y = f(x)</code> — hit their point to deal damage.</li>
+          <li><strong>Crazier functions = more damage.</strong> <code>y = 3</code> is weak. <code>tan(x - 7) + 3</code> hits hard.</li>
+          <li>First to 0 HP loses.</li>
+        </ul>
+        <div class="menu-actions">
+          <button id="btn-online" class="btn primary">Online Multiplayer</button>
+          <button id="btn-local" class="btn">2 Player (Hot Seat)</button>
+          <button id="btn-vs-cpu" class="btn">vs CPU</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-lobby" class="screen">
+      <div class="menu-card">
+        <h2>Online Lobby</h2>
+        <p class="lobby-status" id="lobby-status">Create a room or join with a code.</p>
+
+        <div class="lobby-section">
+          <button id="btn-create-room" class="btn primary">Create Room</button>
+        </div>
+
+        <div class="lobby-divider">or join</div>
+
+        <div class="lobby-section join-row">
+          <input id="room-code-input" type="text" maxlength="5" placeholder="ABCDE" autocomplete="off" spellcheck="false" />
+          <button id="btn-join-room" class="btn">Join</button>
+        </div>
+
+        <div id="room-info" class="room-info hidden">
+          <p>Room code: <strong id="display-room-code">-----</strong></p>
+          <p class="waiting-text" id="waiting-text">Waiting for opponent...</p>
+          <button id="btn-copy-code" class="btn ghost">Copy Code</button>
+        </div>
+
+        <p class="lobby-error" id="lobby-error"></p>
+        <button id="btn-lobby-back" class="btn ghost">← Back to Menu</button>
+      </div>
+    </div>
+
+    <div id="screen-game" class="screen">
+      <div class="hud">
+        <div class="player-panel p1" id="panel-p1">
+          <div class="player-name" id="name-p1">Player 1</div>
+          <div class="hp-bar"><div class="hp-fill" id="hp-p1"></div></div>
+          <div class="hp-text" id="hp-text-p1">100 HP</div>
+          <div class="pos" id="pos-p1">(?, ?)</div>
+        </div>
+        <div class="turn-indicator" id="turn-indicator">Player 1's turn</div>
+        <div class="player-panel p2" id="panel-p2">
+          <div class="player-name" id="name-p2">Player 2</div>
+          <div class="hp-bar"><div class="hp-fill" id="hp-p2"></div></div>
+          <div class="hp-text" id="hp-text-p2">100 HP</div>
+          <div class="pos" id="pos-p2">(?, ?)</div>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <canvas id="graph" width="800" height="600"></canvas>
+        <aside class="sidebar">
+          <div class="log" id="battle-log"></div>
+          <div id="damage-preview" class="damage-preview hidden">
+            Est. damage if hit: <strong id="preview-dmg">—</strong>
+            <span class="preview-label" id="preview-label"></span>
+          </div>
+          <form id="attack-form" class="attack-form">
+            <label for="func-input">Your attack — enter f(x):</label>
+            <div class="input-row">
+              <span class="y-equals">y =</span>
+              <input id="func-input" type="text" placeholder="tan(x - 7) + 3" autocomplete="off" spellcheck="false" />
+            </div>
+            <p class="hint">sin, cos, tan, sqrt, abs, log, exp, pi, e, ^ — crazier = more dmg</p>
+            <button type="submit" class="btn primary" id="btn-fire">Fire!</button>
+          </form>
+          <div class="quick-funcs">
+            <span>Quick:</span>
+            <button type="button" class="chip" data-fn="x">x</button>
+            <button type="button" class="chip" data-fn="x^2">x²</button>
+            <button type="button" class="chip" data-fn="sin(x)">sin(x)</button>
+            <button type="button" class="chip" data-fn="cos(x)">cos(x)</button>
+            <button type="button" class="chip" data-fn="tan(x)">tan(x)</button>
+          </div>
+          <button id="btn-menu" class="btn ghost">← Back to Menu</button>
+        </aside>
+      </div>
+    </div>
+
+    <div id="screen-over" class="screen overlay">
+      <div class="menu-card">
+        <h2 id="winner-text">Player 1 wins!</h2>
+        <p id="winner-sub"></p>
+        <button id="btn-rematch" class="btn primary">Rematch</button>
+        <button id="btn-menu2" class="btn ghost">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@12.4.2/lib/browser/math.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
